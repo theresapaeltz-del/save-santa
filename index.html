@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Save Santa escape room</title>
+<meta name="claude:search" content="A Christmas superhero escape room for English learners in grade 6. Pairs create a superhero, choose two adjectives as superpowers and solve riddles, logic puzzles and English tasks to rescue the kidnapped Santa Claus from Dr. Frostbite. Every text can be shown in German, there are five hints, and the game ends with a printable-looking hero certificate.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Nunito:wght@400;700;800&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--sky:#0b1d3a;--deep:#07142b;--ink:#14213d;--snow:#f4f8ff;--red:#e63946;--ice:#8ee3f5;--gold:#ffd166;--line:#c9d8ec}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--sky);color:var(--snow);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3{font-family:"Luckiest Guy",Impact,sans-serif;font-weight:400;line-height:1.05;letter-spacing:.5px;margin:0 0 .35em}
+p{margin:.4em 0}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.en{display:inline}.de{display:none;color:#1d5fa8;font-style:italic;font-size:.94em;margin-top:2px}
+.showde .de{display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:10px max(16px,4vw);background:var(--deep);border-bottom:2px solid #1e3f72}
+.who{display:flex;align-items:center;gap:8px;font-weight:800;margin-right:auto}
+.who .av{font-size:30px;line-height:1}
+.pill{background:#1e3f72;border-radius:99px;padding:4px 12px;font-weight:800;font-size:15px;white-space:nowrap}
+.pill.key{background:var(--gold);color:var(--ink)}
+.hero{position:relative;height:clamp(270px,48vh,430px);overflow:hidden;background:var(--sky)}
+.scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+.htitle{position:absolute;left:max(16px,5vw);top:clamp(16px,5vh,44px);right:16px}
+.htitle h1{font-size:clamp(46px,10vw,88px);color:#fff;text-shadow:4px 4px 0 var(--red),8px 8px 0 #07142b88;margin:0}
+.htitle p{font-weight:800;font-size:clamp(16px,2.4vw,21px);margin:.2em 0 0;text-shadow:0 2px 6px #000a}
+.wrap{max-width:900px;margin:0 auto;padding:22px 16px 30px}
+.card{position:relative;background:#fff;color:var(--ink);border-radius:20px;padding:clamp(18px,4vw,32px);box-shadow:0 10px 0 #00000055}
+.banner+.card{border-radius:0 0 20px 20px}
+.cardtop{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap;margin-bottom:6px}
+.cardtop h3{font-size:clamp(26px,4.4vw,36px);color:var(--red);margin:0}
+.btn{border:0;border-radius:14px;min-height:46px;padding:10px 18px;font-weight:800;font-size:17px}
+.go{background:var(--red);color:#fff;box-shadow:0 4px 0 #9b1d27}
+.go:active{transform:translateY(3px);box-shadow:0 1px 0 #9b1d27}
+.ghost{background:#e9f1fb;color:var(--ink);box-shadow:0 3px 0 var(--line)}
+.debtn{background:var(--gold);color:var(--ink);min-height:44px;padding:8px 14px;font-size:15px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+input,select,textarea{font:inherit;font-size:17px;border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:#f5f9ff;color:var(--ink);width:100%}
+select{width:auto;padding:6px 8px;margin:2px 0}
+input:focus,select:focus,textarea:focus{border-color:var(--red);outline:none}
+.fb{margin-top:12px;font-weight:800;border-radius:12px}
+.fb.bad{background:#ffe3e5;color:#9b1d27;padding:10px 14px}
+.fb.warn{background:#fff3cc;color:#6b4e00;padding:10px 14px}
+.foot{text-align:center;padding:10px 16px 30px;color:#9fb3d1;font-size:14px}
+.lnk{background:none;border:0;text-decoration:underline;color:#9fb3d1;min-height:44px;padding:0 8px}
+</style>
+<div id="app" aria-live="polite">
+  <section class="hero"><div class="htitle"><h1>Save Santa!</h1><p>Loading …</p></div></section>
+</div>
+
+<style>
+/* story, tasks */
+.story{font-size:17px}
+.letter{background:#fff7e0;border:2px dashed #e0b84f;border-radius:14px;padding:14px 16px;margin:14px 0;font-family:"Dancing Script",cursive;font-size:24px;line-height:1.3}
+.letter .de{font-family:Nunito,sans-serif;font-size:15px}
+.rules{background:#eef4fb;border-radius:14px;padding:12px 16px 12px 36px;margin:14px 0}
+.rules li{margin:4px 0}
+.list{padding-left:22px;margin:12px 0}
+.list li{margin:7px 0}
+.quotes{list-style:none;padding:0;margin:12px 0;display:grid;gap:8px}
+.quotes li{background:#eef8fb;border-left:5px solid var(--ice);border-radius:10px;padding:8px 12px}
+.ask{font-weight:800;margin-top:14px}
+.code{font-family:ui-monospace,Menlo,monospace;font-size:clamp(18px,3.4vw,24px);font-weight:700;background:var(--ink);color:var(--ice);border-radius:12px;padding:12px 16px;letter-spacing:2px;overflow-wrap:anywhere;margin:10px 0}
+.tf{width:100%;border-collapse:collapse;margin:12px 0;font-size:16px}
+.tf th,.tf td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+.tf td.l{text-align:center;font-weight:800;font-size:18px;width:64px}
+.scroll{overflow-x:auto}
+.fields{display:grid;gap:12px;margin-top:14px}
+.fld{display:grid;gap:4px;font-weight:700}
+/* banner */
+.banner{display:flex;gap:14px;align-items:center;background:var(--c);color:var(--ink);border-radius:20px 20px 0 0;padding:14px 20px}
+.banner .glyph{font-size:clamp(40px,8vw,58px);line-height:1}
+.banner h2{font-size:clamp(24px,4.5vw,34px);margin:0}
+.dots{display:flex;gap:6px;margin-top:6px}
+.dots i{width:14px;height:14px;border-radius:50%;background:#ffffff88;border:2px solid var(--ink)}
+.dots i.d{background:var(--ink)}.dots i.c{background:#fff}
+/* options */
+.opts{display:grid;gap:10px;margin-top:14px}
+.opts.cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.opts.doors{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+.opts.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.opts.rooms{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:#8a6d4b;padding:6px;border-radius:14px}
+.opt{text-align:left;background:#eef4fb;border:2px solid var(--line);border-radius:14px;padding:12px;color:var(--ink);font-size:16px;line-height:1.4}
+.opt:hover:not([disabled]){border-color:var(--red)}
+.opt .nm{display:block;font-size:18px;margin-bottom:2px}
+.doors .opt{background:#5b3a22;color:#fff;border-color:#3d2615;text-align:center}
+.doors .opt .de{color:#ffd9a8}
+.door{display:block;font-size:44px;line-height:1.1}
+.sign{display:block;background:#fff8e6;color:var(--ink);border-radius:8px;padding:8px;margin-top:8px;font-size:15px}
+.rooms .opt{text-align:center;min-height:86px;border-radius:8px;background:#f3ead9;font-weight:800;font-size:15px;padding:8px 4px}
+.rooms .opt span.g{display:block;font-size:28px}
+.three .opt{text-align:center;font-weight:800;font-size:18px}
+/* hint, win, freeze */
+.hint{background:#fff3cc;border-radius:14px;padding:12px 16px;margin-top:14px}
+.win{background:#e3f8ea;border:3px solid #49b36c;border-radius:16px;padding:16px;margin-top:18px}
+.win .btn{margin-top:12px}
+.gotkey{display:flex;align-items:center;gap:12px;background:var(--gold);border-radius:12px;padding:10px 14px;margin-top:10px;font-weight:800}
+.gotkey b{font-family:"Luckiest Guy",Impact,sans-serif;font-size:32px;font-weight:400}
+.freeze{position:absolute;inset:0;z-index:5;border-radius:inherit;background:#d4f2fbf2;display:grid;place-content:center;text-align:center;padding:20px;color:var(--ink)}
+.freeze .ic{font-size:64px;line-height:1}
+.freeze b{font-family:"Luckiest Guy",Impact,sans-serif;font-weight:400;font-size:40px;color:#1d5fa8}
+.freeze .n{font-size:28px;font-weight:800}
+/* logic grid */
+.lg{border-collapse:collapse;margin:14px 0;font-size:14px}
+.lg caption{text-align:left;font-weight:700;padding-bottom:6px}
+.lg th{padding:4px 6px;font-weight:800;white-space:nowrap}
+.lg td{padding:2px}
+.gc{width:44px;height:44px;border:2px solid var(--line);border-radius:8px;background:#fff;font-size:20px;font-weight:800}
+.gc.g1{color:#9b1d27;background:#ffe3e5}.gc.g2{color:#1f7a3f;background:#e3f8ea}
+</style>
+
+<style>
+/* create */
+.avs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.av{width:58px;height:58px;font-size:32px;border-radius:14px;border:3px solid var(--line);background:#f5f9ff}
+.av.on{border-color:var(--red);background:#ffe3e5}
+.sent{background:#eef4fb;border-radius:14px;padding:12px 14px;line-height:2.2}
+.adjs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:8px;margin:10px 0}
+.adj{border:3px solid var(--line);background:#fff;border-radius:14px;min-height:58px;padding:8px;font-weight:800;font-size:18px;color:var(--ink)}
+.adj small{display:block;font-weight:400;font-size:13px;color:#4a5a75}
+.adj.on{background:var(--c);border-color:var(--ink)}
+.preview{background:var(--ink);color:#fff;border-radius:14px;padding:14px 16px;margin:12px 0;font-weight:700}
+.preview .de{color:var(--ice)}
+/* map */
+.maph{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.maph h2{font-size:clamp(30px,6vw,46px);margin:0;text-shadow:3px 3px 0 var(--red)}
+.map{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.tile{position:relative;background:var(--c);color:var(--ink);border:0;border-radius:20px;padding:18px;text-align:left;min-height:160px;box-shadow:0 6px 0 #00000066;display:flex;flex-direction:column;gap:4px}
+.tile[disabled]{filter:grayscale(.85);opacity:.5;cursor:default}
+.tile .g{font-size:52px;line-height:1}
+.tile h3{font-size:clamp(22px,3.6vw,30px);margin:0}
+.tile .st{margin-top:auto;font-weight:800;background:#ffffffaa;border-radius:99px;padding:3px 12px;align-self:flex-start;font-size:15px}
+.tile .pw{font-size:14px;font-weight:700;opacity:.8}
+.castle{grid-column:1/-1;background:linear-gradient(#0c1628,#1e3f72);color:#fff;border:3px solid var(--gold);min-height:140px}
+.castle .st{background:var(--gold);color:var(--ink)}
+@media(max-width:520px){.map{grid-template-columns:minmax(0,1fr)}.opts.rooms .opt{font-size:13px}}
+/* ending, cert */
+.choices{display:grid;gap:10px;margin:14px 0}
+.santa{background:#fff0f1;border-left:6px solid var(--red);border-radius:12px;padding:12px 14px;margin:12px 0}
+textarea{min-height:90px;resize:vertical}
+.cert{background:#fff;color:var(--ink);border:12px double var(--gold);border-radius:14px;padding:clamp(18px,4vw,36px);text-align:center;box-shadow:0 10px 0 #00000055}
+.cert h2{font-size:clamp(32px,6vw,50px);color:var(--red);margin:0}
+.cert .sub{font-weight:800;color:#4a5a75;margin:0 0 10px}
+.cert .bigav{font-size:80px;line-height:1.1}
+.cert .hname{font-family:"Luckiest Guy",Impact,sans-serif;font-size:clamp(30px,6vw,44px);margin:.1em 0}
+.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;text-align:left;max-width:560px;margin:16px auto;background:#f5f9ff;border-radius:12px;padding:14px 16px}
+.facts dt{font-weight:800}.facts dd{margin:0}
+.kindq{font-size:19px;font-style:italic;margin:14px auto;max-width:560px}
+.sig{font-family:"Dancing Script",cursive;font-size:44px;color:var(--red);line-height:1;margin-top:10px}
+.shot{text-align:center;font-weight:800;margin:16px 0}
+.center{text-align:center}
+</style>
+
+<script src="game.js"></script>
+</body>
+</html>
